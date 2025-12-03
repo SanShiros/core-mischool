@@ -1,0 +1,40 @@
+stages:
+  - deploy
+
+.variables_template: &variables_template
+  REGISTRY_URL: registry.hummatech.com
+  IMAGE_NAME: $REGISTRY_URL/$CI_PROJECT_PATH
+  TAG: latest
+  DOCKER_TLS_CERTDIR: ""
+
+deploy:
+  stage: deploy
+  tags:
+    - runner-production-shell
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  script:
+    - |
+      sudo -u www rsync -az --no-o --no-g \
+        --exclude=.git \
+        --exclude=.env \
+        --exclude=node_modules \
+        --exclude=vendor \
+        --exclude=storage \
+        --exclude=proxy_cache_dir \
+        --exclude=.user.ini \
+        ./ "$DEPLOY_DIR/"
+
+    - sudo -u www bash -lc "
+        cd '$DEPLOY_DIR' &&
+        mkdir -p bootstrap/cache storage/framework/{cache,sessions,views} &&
+        chown -R www:www storage bootstrap/cache &&
+        chmod -R 775 storage bootstrap/cache &&
+        composer install --no-interaction --prefer-dist --optimize-autoloader &&
+        php artisan migrate --force &&
+        php artisan config:clear &&
+        php artisan route:clear &&
+        php artisan cache:clear &&
+        php artisan optimize &&
+        php artisan storage:link
+      "
