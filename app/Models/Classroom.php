@@ -8,13 +8,14 @@ use App\Traits\Models\BelongsToEmployee;
 use App\Traits\Models\BelongsToLevelClass;
 use App\Traits\Models\BelongsToSchoolYear;
 use App\Traits\Models\HasManyClassroomStudent;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Classroom extends Model
 {
-    use HasFactory, BelongsToEmployee, BelongsToLevelClass, BelongsToSchoolYear, HasManyClassroomStudent;
+    use HasFactory, BelongsToEmployee, BelongsToLevelClass, BelongsToSchoolYear, HasManyClassroomStudent, HasUuids;
 
     protected $fillable = [
         'id',
