@@ -1,9 +1,34 @@
-<div class="col-12 col-md-6 col-lg-2 mb-3 me-3">
-    <form class="position-relative">
-        <input type="text" class="form-control product-search ps-5" name="name"
-            value="{{ old('name', request()->name) }}" id="input-search" placeholder="Cari...">
-        <i class="ti ti-search position-absolute top-50 start-0 translate-middle-y fs-6 text-dark ms-3"></i>
-    </form>
+<div class="row mb-3 mt-3">
+    <div class="col-lg-8 col-md-12 mb-3">
+        <form class="d-flex flex-column flex-md-row gap-2" method="GET" action="{{ route('school.classroom.index') }}">
+            <div class="position-relative flex-grow-1">
+                <input type="text" class="form-control product-search ps-5" name="name"
+                    value="{{ old('name', request()->name) }}" id="input-search" placeholder="Cari...">
+                <i class="ti ti-search position-absolute top-50 start-0 translate-middle-y fs-6 text-dark ms-3"></i>
+            </div>
+
+            <div class="d-flex flex-column flex-md-row gap-2">
+                <select class="form-select" name="school_year">
+                    <option value="">Pilih Tahun Pelajaran</option>
+                    @foreach ($schoolYears as $school_year)
+                        <option value="{{ $school_year->school_year }}"
+                            {{ request()->school_year == $school_year->school_year ? 'selected' : '' }}>
+                            {{ $school_year->school_year }}
+                        </option>
+                    @endforeach
+                </select>
+
+                <div class="d-flex flex-column flex-md-row gap-2">
+                    <button type="submit" class="btn btn-primary w-100 w-md-auto">
+                        <i class="ti ti-filter me-2"></i>Filter
+                    </button>
+                    <a href="{{ url()->current() }}" class="btn btn-outline-secondary w-100 w-md-auto">
+                        <i class="ti ti-refresh me-2"></i>Reset
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
 </div>
 
 <div class="row">
