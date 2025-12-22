@@ -398,40 +398,6 @@
     </section>
     <!-- Powerful solution for your business Section End -->
 
-    <!-- Trusted Section start -->
-    @if ($schools != null)
-        @if (count($schools) > 0)
-            <section class="row_am trusted_section">
-                <!-- container start -->
-                <div class="container">
-                    <div class="section_title" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="100">
-                        <h2>Mitra Mischool</h2>
-                        <p>Daftar - daftar sekolah yang telah bekerja sama dan menggunakan Mischool untuk management sekolah
-                        </p>
-                    </div>
-                    <!-- logos slider start -->
-                    <div class="company_logos" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="100">
-                        <div id="company_slider" class="owl-carousel owl-theme">
-                            @forelse ($schools as $school)
-                                <div class="item">
-                                    <div class="logo">
-                                        {{-- <img src="{{ asset('storage/' . $school->logo) }}" alt="image"
-                                    style="width: 150px; height: 150px; object-fit: contain;"> --}}
-                                        <img src="{{ asset('https://mischool.mijurnal.com/storage/' . $school['logo']) }}"
-                                            alt="image" style="max-width: 150px; max-height: 150px;">
-                                    </div>
-                                </div>
-                            @empty
-                            @endforelse
-                        </div>
-                    </div>
-                    <!-- logos slider end -->
-                </div>
-            </section>
-        @endif
-    @endif
-    <!-- Trusted Section ends -->
-
     <!-- What Our Coustomer Section Start-->
     {{-- <section class="what_coustomer_says">
         <div class="container">
@@ -564,52 +530,6 @@
         </div>
     </section> --}}
     <!-- What Our Coustomer Section End-->
-
-    <!-- Story-Section-Start -->
-    {{-- @if ($newses != null) --}}
-    @if (count($newses) > 0)
-        <section class="row_am latest_story" id="blog">
-            <!-- container start -->
-            <div class="container">
-                <div class="section_title" data-aos="fade-in" data-aos-duration="1500" data-aos-delay="100">
-                    <h2>Berita Terbaru</h2>
-                    <p>Berita berita terbaru yang menyediakan tentang informasi kerja sama Mischool antar sekolah</p>
-                </div>
-                <!-- row start -->
-                <div class="row">
-                    @forelse ($newses as $news)
-                        <div class="col-md-4 d-flex">
-                            <div class="story_box" data-aos="fade-up" data-aos-duration="1500">
-                                <div class="story_img">
-                                    <img src="{{ $news['image'] }}" alt="image"
-                                        style="height: 200px; object-fit: cover;">
-                                    <span
-                                        class="bg-primary text-white"><span>{{ $news['day'] }}</span>{{ $news['mount'] }}</span>
-                                </div>
-                                <div class="story_text">
-                                    <div class="statstic text-primary">
-                                        <span>{{ $news['news_category'] }}</span>
-                                    </div>
-                                    <h3>{{ $news['title'] }}</h3>
-                                    <p>{!! \Illuminate\Support\Str::limit($news['description'], 200) !!}</p>
-                                    <div class="story_text1">
-                                        <a href="{{ route('news.detail', ['slug' => $news['slug']]) }}"
-                                            class="btn text_btn text-primary">READ MORE <i
-                                                class="icofont-arrow-right"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    @empty
-                    @endforelse
-                </div>
-
-
-            </div>
-        </section>
-    @endif
-    {{-- @endif --}}
-    <!-- Story-Section-end -->
 
     <!-- FAQ-Section start -->
     @if ($faqs != null)

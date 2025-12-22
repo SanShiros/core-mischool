@@ -79,9 +79,6 @@
                     <li class="nav-item {{ request()->routeIs('about-us') ? 'active' : '' }}">
                         <a class="nav-link" href="{{ route('about-us') }}">Tentang Kami</a>
                     </li>
-                    <li class="nav-item {{ request()->routeIS('news') ? 'active' : '' }}">
-                        <a class="nav-link" href="{{ route('news') }}">Berita</a>
-                    </li>
                     <li class="nav-item ">
                         <a class="nav-link" href="{{ route('contact-us') }}">Kontak</a>
                     </li>
