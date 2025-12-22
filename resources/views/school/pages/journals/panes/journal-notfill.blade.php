@@ -55,20 +55,7 @@
                             </td>
                             <td class="text-center">
                                 <div class="d-flex justify-content-center align-items-center gap-2">
-                                    <a type="button" class="text-primary btn-detail-journal"
-                                        data-author="{{ $notfill_journal->teacherSubject->employee->user->name }}"
-                                        data-date="{{ \Carbon\Carbon::parse($notfill_journal->created_at)->translatedFormat('d F Y') }}"
-                                        data-description="{{ $notfill_journal->teacherJournals->first() ? $notfill_journal->teacherJournals->first()->description : 'kosong...' }}"
-                                        data-classroom="{{ $notfill_journal->classroom->name }} - {{ $notfill_journal->teacherSubject->subject->name }}">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            viewBox="0 0 24 24">
-                                            <g fill="none" stroke="currentColor" stroke-linecap="round"
-                                                stroke-linejoin="round" stroke-width="1.5">
-                                                <path d="M3 13c3.6-8 14.4-8 18 0" />
-                                                <path d="M12 17a3 3 0 1 1 0-6a3 3 0 0 1 0 6" />
-                                            </g>
-                                        </svg>
-                                    </a>
+                                    -
                                 </div>
                             </td>
                         </tr>

@@ -2,7 +2,7 @@
     use Carbon\Carbon;
     use App\Enums\AttendanceEnum;
 @endphp
-@extends('teacher.layouts.app')
+@extends('school.layouts.app')
 
 @section('content')
     <div class="card bg-primary shadow-none position-relative overflow-hidden mb-4">
@@ -84,14 +84,27 @@
     <div class="card shadow">
         <div class="card-body pt-3">
             <h4 class="pb-3">Laporan Kegiatan</h4>
+            <div class="d-flex flex-wrap gap-2">
+                <span class="badge rounded-2 bg-primary-subtle text-primary px-3 py-2">
+                    Nama Guru: {{ $journal->lessonSchedule?->teacherSubject->employee->user->name }}
+                </span>
+
+                <span class="badge rounded-2 bg-success-subtle text-success px-3 py-2">
+                    Kelas: {{ $journal->lessonSchedule?->classroom->name }}
+                </span>
+
+                <span class="badge rounded-2 bg-warning-subtle text-warning px-3 py-2">
+                    Mata Pelajaran: {{ $journal->lessonSchedule?->teacherSubject->subject->name }}
+                </span>
+            </div>
             <div class="form-group">
                 <h6 class="mt-4">Judul</h6>
                 <input type="text" class="form-control" id="nametext" aria-describedby="name"
-                    placeholder="Maling Rambutan" value="{{ $journal->title }}">
+                    placeholder="Maling Rambutan" disabled value="{{ $journal->title }}">
             </div>
             <div class="form-group">
                 <h6 class="mt-4">Isi Laporan</h6>
-                <textarea class="form-control" rows="8"
+                <textarea class="form-control" rows="8" disabled
                     placeholder="Pada pertemuan kali ini, ekstrakurikuler band berjalan dengan lancar. Latihan rutin diadakan setiap Selasa dan Kamis sore, dengan fokus pada teknik bermain musik dan kerjasama tim.
 Kegiatan ini memberikan banyak manfaat, termasuk peningkatan bakat musik, rasa percaya diri, disiplin, dan kerjasama. Kami optimis ekstrakurikuler band akan terus berkembang dan meraih prestasi di masa depan.">{{ $journal->description }}</textarea>
 
@@ -109,7 +122,7 @@ Kegiatan ini memberikan banyak manfaat, termasuk peningkatan bakat musik, rasa p
                             <div class="d-flex">
                                 <div class="border border-success"></div>
                                 <div class="ms-3">
-                                    <h4>Jumlah Siswa Masuk</h4>
+                                    <h4 class="fs-5">Jumlah Siswa Masuk</h4>
                                     <h4 class="text-success"><b>{{ $attendanceJournals->where('status', AttendanceEnum::PRESENT)->count() }}</b></h4>
                                 </div>
                             </div>
@@ -122,7 +135,7 @@ Kegiatan ini memberikan banyak manfaat, termasuk peningkatan bakat musik, rasa p
                             <div class="d-flex">
                                 <div class="border border-primary"></div>
                                 <div class="ms-3">
-                                    <h4>Jumlah Siswa Izin</h4>
+                                    <h4 class="fs-5">Jumlah Siswa Izin</h4>
                                     <h4 class="text-primary"><b>{{ $attendanceJournals->where('status', AttendanceEnum::PERMIT)->count() }}</b></h4>
                                 </div>
                             </div>
@@ -135,7 +148,7 @@ Kegiatan ini memberikan banyak manfaat, termasuk peningkatan bakat musik, rasa p
                             <div class="d-flex">
                                 <div class="border border-warning"></div>
                                 <div class="ms-3">
-                                    <h4>Jumlah Siswa Sakit</h4>
+                                    <h4 class="fs-5">Jumlah Siswa Sakit</h4>
                                     <h4 class="text-warning"><b>{{ $attendanceJournals->where('status', AttendanceEnum::SICK)->count() }}</b></h4>
                                 </div>
                             </div>
@@ -148,7 +161,7 @@ Kegiatan ini memberikan banyak manfaat, termasuk peningkatan bakat musik, rasa p
                             <div class="d-flex">
                                 <div class="border border-danger"></div>
                                 <div class="ms-3">
-                                    <h4>Jumlah Siswa Alpha</h4>
+                                    <h4 class="fs-5">Jumlah Siswa Alpha</h4>
                                     <h4 class="text-danger"><b>{{ $attendanceJournals->where('status', AttendanceEnum::ALPHA)->count() }}</b></h4>
                                 </div>
                             </div>
