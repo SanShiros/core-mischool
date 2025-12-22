@@ -38,7 +38,6 @@
                             <ul>
                                 <li><a href="{{ route('beranda') }}">Beranda</a></li>
                                 <li><a href="{{ route('about-us') }}">Tentang Kami</a></li>
-                                <li><a href="{{ route('news') }}">Berita</a></li>
                                 <li><a href="{{ route('contact-us') }}">Kontak</a></li>
                             </ul>
                         </div>

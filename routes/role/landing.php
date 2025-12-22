@@ -8,8 +8,6 @@ Route::get('about-us', function(){
     return view('landing.about-us');
 })->name('about-us');
 
-Route::get('news', [LandingController::class, 'news'])->name('news');
-
 Route::get('testimoni', function(){
     return view('landing.testimoni');
 })->name('testimoni');
@@ -25,6 +23,3 @@ Route::get('package', function(){
 Route::get('view-pdf', function(){
     return view('export-pdf.export-lesson-schedule');
 })->name('export-pdf');
-
-Route::get('news/{slug}', [NewsController::class, 'index'])->name('news.detail');
-Route::get('news/category/{slug}', [NewsController::class, 'index_category'])->name('news.category.detail');
