@@ -64,7 +64,7 @@
                 <div class="card border shadow rounded-4 p-0 card-body-with-line2">
                     <div class="card-body">
                         <h5><b>Guru Mengisi Jurnal</b></h5>
-                        <h3 class="text-success">{{ $fill->count() }} Guru</h3>
+                        <h3 class="text-success">{{ $fill_count }} Guru</h3>
                     </div>
                 </div>
             </div>
@@ -72,7 +72,7 @@
                 <div class="card border shadow rounded-4 p-0 card-body-with-line3">
                     <div class="card-body">
                         <h5><b>Guru Tidak Mengisi Jurnal</b></h5>
-                        <h3 class="text-danger">{{ $notfill->count() }} Guru</h3>
+                        <h3 class="text-danger">{{ $notfill_count }} Guru</h3>
                     </div>
                 </div>
             </div>

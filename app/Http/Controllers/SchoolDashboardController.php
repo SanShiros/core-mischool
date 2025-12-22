@@ -84,8 +84,10 @@ class SchoolDashboardController extends Controller
         $schoolPoints = $this->schoolPoints->get();
         $maxPoint = $this->schoolPoints->getMaxPoint();
 
-        $fill = $this->lessonSchedule->dahsboardSchool('fill',now());
-        $notfill = $this->lessonSchedule->dahsboardSchool('notfill',now());
+        $notfill = $this->lessonSchedule->dahsboardSchool('notfill',now())->limit(5)->get();
+
+        $fill_count = $this->lessonSchedule->dahsboardSchool('fill', now())->count();
+        $notfill_count = $this->lessonSchedule->dahsboardSchool('notfill',now())->count();
 
         $lates = $this->attendance->AttendanceDasboard(ClassroomStudent::class, AttendanceEnum::LATE->value, $request);
         $alpha = $this->attendance->AttendanceDasboard(ClassroomStudent::class, AttendanceEnum::ALPHA->value, $request);
@@ -107,7 +109,7 @@ class SchoolDashboardController extends Controller
 
         return view('school.pages.dashboard.dashboard', compact(
             'lates', 'alpha', 'sick', 'permit', 'totalPermit','lates_teacher', 'alpha_teacher', 'sick_teacher', 'totalPermit_teacher','studentChart',
-            'fill','notfill','classrooms', 'violations',
+            'notfill', 'fill_count', 'notfill_count', 'classrooms', 'violations',
             'schoolYear', 'semester',
             'attendanceChart', 'alumni',
             'teachers', 'employees', 'students',
