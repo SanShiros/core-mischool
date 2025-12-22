@@ -18,6 +18,8 @@ use App\Contracts\Interfaces\SubjectInterface;
 use App\Enums\AttendanceEnum;
 use App\Enums\RoleEnum;
 use App\Http\Requests\StoreModelHasRfidRequest;
+use App\Models\ClassroomStudent;
+use App\Models\Employee;
 use App\Models\School;
 use App\Services\ModelHasRfidService;
 use App\Services\SchoolChartService;
@@ -85,18 +87,18 @@ class SchoolDashboardController extends Controller
         $fill = $this->lessonSchedule->dahsboardSchool('fill',now());
         $notfill = $this->lessonSchedule->dahsboardSchool('notfill',now());
 
-        $lates = $this->attendance->AttendanceDasboard('App\Models\ClassroomStudent', AttendanceEnum::LATE->value, $request);
-        $alpha = $this->attendance->AttendanceDasboard('App\Models\ClassroomStudent', AttendanceEnum::ALPHA->value, $request);
-        $sick = $this->attendance->AttendanceDasboard('App\Models\ClassroomStudent', AttendanceEnum::SICK->value, $request);
-        $permit = $this->attendance->AttendanceDasboard('App\Models\ClassroomStudent', AttendanceEnum::PERMIT->value, $request);
+        $lates = $this->attendance->AttendanceDasboard(ClassroomStudent::class, AttendanceEnum::LATE->value, $request);
+        $alpha = $this->attendance->AttendanceDasboard(ClassroomStudent::class, AttendanceEnum::ALPHA->value, $request);
+        $sick = $this->attendance->AttendanceDasboard(ClassroomStudent::class, AttendanceEnum::SICK->value, $request);
+        $permit = $this->attendance->AttendanceDasboard(ClassroomStudent::class, AttendanceEnum::PERMIT->value, $request);
 
         $merged = $sick->merge($permit);
         $totalPermit = $merged->count();
 
-        $lates_teacher = $this->attendance->AttendanceDasboard('App\Models\Employee', AttendanceEnum::LATE->value, $request);
-        $alpha_teacher = $this->attendance->AttendanceDasboard('App\Models\Employee', AttendanceEnum::ALPHA->value, $request);
-        $sick_teacher = $this->attendance->AttendanceDasboard('App\Models\Employee', AttendanceEnum::SICK->value, $request);
-        $permit_teacher = $this->attendance->AttendanceDasboard('App\Models\Employee', AttendanceEnum::PERMIT->value, $request);
+        $lates_teacher = $this->attendance->AttendanceDasboard(Employee::class, AttendanceEnum::LATE->value, $request);
+        $alpha_teacher = $this->attendance->AttendanceDasboard(Employee::class, AttendanceEnum::ALPHA->value, $request);
+        $sick_teacher = $this->attendance->AttendanceDasboard(Employee::class, AttendanceEnum::SICK->value, $request);
+        $permit_teacher = $this->attendance->AttendanceDasboard(Employee::class, AttendanceEnum::PERMIT->value, $request);
 
         $merged_teacher = $sick_teacher->merge($permit_teacher);
         $totalPermit_teacher = $merged->count();
