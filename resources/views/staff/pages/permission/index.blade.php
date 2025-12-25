@@ -111,20 +111,20 @@
             <tbody>
                 @forelse ($data as $items)
                     <tr>
-                        <td>{{ $loop->iteration }}</td>
-                        <td>{{ $items->model->student->nisn }}</td>
+                        <td>{{ $data->firstItem() + $loop->index }}</td>
+                        <td>{{ $items->model?->student->nisn }}</td>
                         <td>
                             <div class="d-flex align-items-center">
                                 <img src="{{ asset('assets/images/default-user.jpeg') }}"
                                     class="rounded-circle me-2 user-profile" style="object-fit: cover" width="40"
                                     height="40" alt="" />
                                 <div class="ms-3">
-                                    <h6 class="fs-4 fw-semibold mb-0 text-start">{{ $items->model->student->user->name }}</h6>
-                                    <span class="fw-normal">{{ $items->model->student->gender->label() }}</span>
+                                    <h6 class="fs-4 fw-semibold mb-0 text-start">{{ $items->model?->student->user->name }}</h6>
+                                    <span class="fw-normal">{{ $items->model?->student->nisn }}</span>
                                 </div>
                             </div>
                         </td>
-                        <td>{{ $items->model->classroom->name }}</td>
+                        <td>{{ $items->model?->classroom->name }}</td>
                         <td>{{ \Carbon\Carbon::parse($items->created_at)->translatedFormat('d F Y') }}</td>
                         <td>
                             <span class="mb-1 badge font-medium {{ $items->status->value == 'permit' ? 'bg-light-warning text-warning' : 'bg-light-danger text-danger'}}">{{ $items->status->value == 'permit' ? 'Izin' : 'Sakit'}}</span>
@@ -142,10 +142,17 @@
                                     </div>
                                 </a>
                                 <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="">
-                                    {{-- <li>
-                                        <button class="btn-detail dropdown-item d-flex align-items-center gap-3"><i
-                                                class="fs-4 ti ti-eye"></i>Detail</button>
-                                    </li> --}}
+                                    <li>
+                                        <button class="btn-detail dropdown-item d-flex align-items-center gap-3"
+                                            data-name="{{ $items->model?->student->user->name }}"
+                                            data-classroom="{{ $items->model?->classroom->name }}"
+                                            data-date="{{ \Carbon\Carbon::parse($items->created_at)->translatedFormat('d F Y') }}"
+                                            data-status="{{ $items->status->label() }}"
+                                            data-status-color="{{ $items->status->color() }}"
+                                            data-proof="{{ asset('storage/'. $items->proof) }}">
+                                        <i class="fs-4 ti ti-eye"></i>Detail
+                                        </button>
+                                    </li>
                                     <li>
                                         <button data-id="{{ $items->id }}" class="btn-delete dropdown-item d-flex align-items-center text-danger gap-3"><i
                                                 class="fs-4 ti ti-trash"></i>Hapus</button>
@@ -161,7 +168,7 @@
                                 <img src="{{ asset('admin_assets/dist/images/empty/no-data.png') }}" alt=""
                                     width="300px">
                                 <p class="fs-5 text-dark text-center mt-2">
-                                    Siswa belum ditambahkan
+                                    Data Kosong
                                 </p>
                             </div>
                         </td>
@@ -169,6 +176,9 @@
                 @endforelse
             </tbody>
         </table>
+        <div class="pagination justify-content-end mb-0">
+            <x-paginate-component :paginator="$data" />
+        </div>
     </div>
 
     @include('components.delete-modal-component')

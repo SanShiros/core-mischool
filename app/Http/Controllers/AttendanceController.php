@@ -30,6 +30,7 @@ use App\Enums\AttendanceEnum;
 use App\Http\Requests\AttendanceLicensesRequest;
 use App\Models\AttendanceTeacher;
 use App\Models\Employee;
+use Illuminate\Support\Facades\Log;
 
 class AttendanceController extends Controller
 {
@@ -168,6 +169,7 @@ class AttendanceController extends Controller
             $this->service->proof($request);
             return redirect()->back()->with('success', 'Berhasil menambahkan perizinan siswa');
         } catch (\Throwable $th) {
+            Log::error('Error adding student permission: ' . $th->getMessage());
             return redirect()->back()->with('error', 'Gagal menambahkan perizinan siswa');
         }
     }
