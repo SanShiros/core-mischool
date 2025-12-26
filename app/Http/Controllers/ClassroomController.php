@@ -51,8 +51,9 @@ class ClassroomController extends Controller
         $selectLevel = $this->levelClass->get();
         $teachers = $this->employee->getTeacher();
         $classLevel = $this->levelClass->get();
+        $schoolYears = $this->schoolYear->get();
 
-        return view('school.pages.class.index', compact('classrooms', 'levelClasses', 'teachers', 'classLevel', 'selectLevel'));
+        return view('school.pages.class.index', compact('classrooms', 'levelClasses', 'teachers', 'classLevel', 'selectLevel', 'schoolYears'));
     }
 
     /**

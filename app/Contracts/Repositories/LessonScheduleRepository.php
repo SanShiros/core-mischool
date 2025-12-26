@@ -96,7 +96,7 @@ class LessonScheduleRepository extends BaseRepository implements LessonScheduleI
 
         $query == 'fill' ? $result->whereHas('teacherJournals') : $result->whereDoesntHave('teacherJournals');
 
-        return $result->get();
+        return $result;
     }
 
     public function whereJournalTeacher(mixed $query, Request $request): mixed
