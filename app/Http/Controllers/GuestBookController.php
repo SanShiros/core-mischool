@@ -23,7 +23,7 @@ class GuestBookController extends Controller
     public function index(Request $request)
     {
         $guestBooks = $this->guestBook->get($request);
-        return view('', compact('guestBooks'));
+        return view('staff.pages.guest-book.index', compact('guestBooks'));
     }
 
     /**
@@ -31,7 +31,7 @@ class GuestBookController extends Controller
      */
     public function create()
     {
-        return view('staff.pages.guest-book.index');
+        return view('staff.pages.guest-book.create');
     }
 
     /**
