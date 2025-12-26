@@ -16,10 +16,6 @@
     <!--  Favicon -->
     <link rel="shortcut icon" type="image/png" href="{{ asset('assets/images/logo/logo-M.png') }}">
     <!-- Core Css -->
-    <style>
-
-    </style>
-    <link rel="stylesheet" href="https://school.mischool.id/assets/dist/css/app.css">
     <link id="themeColors" rel="stylesheet" href="{{ asset('admin_assets/dist/css/style.min.css') }}">
 </head>
 <body>
