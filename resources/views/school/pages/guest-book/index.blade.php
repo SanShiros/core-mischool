@@ -2,9 +2,9 @@
 
 @section('content')
     <div class="card bg-primary shadow-none position-relative overflow-hidden text-light">
-        <div class="card-body px-4 py-3">
+        <div class="card-body px-4 py-1">
             <div class="row align-items-center">
-                <div class="col-8 col-md-9">
+                <div class="col-8 col-md-10">
                     <h4 class="fw-semibold mb-2 text-light">Buku Tamu</h4>
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb">
@@ -12,31 +12,38 @@
                         </ol>
                     </nav>
                 </div>
-                <div class="col-4 col-md-3 text-center">
-                    <img src="{{ asset('assets/images/background/bag.png') }}" class="img-fluid mb-n3">
+                <div class="col-4 col-md-2 text-center">
+                    <img src="{{ asset('assets/images/background/bag.png') }}" class="img-fluid w-75">
                 </div>
             </div>
         </div>
     </div>
-    <div class="d-flex flex-column flex-md-row justify-content-between mb-4">
-        <form class="d-flex flex-column flex-md-row" method="GET">
-            <div class="mb-3 mb-md-0 me-md-3">
-                <input type="text" name="search" class="form-control" placeholder="Cari..."
-                    value="{{ old('search', request()->input('search')) }}">
+    <div class="row justify-content-between mb-4">
+        <form class="row col-auto" method="GET">
+            <div class="col-md-5 col-12 mb-2 mb-md-0">
+                <input type="text" name="search" class="form-control" placeholder="Cari..." value="{{ old('search', request()->input('search')) }}">
             </div>
-            <button type="submit" class="btn btn-primary">Cari</button>
+            <div class="col-md-4 col-12 p-md-0 mb-2 mb-md-0">
+                <input type="date" name="date" class="form-control" value="{{ old('date', request()->input('date')) }}">
+            </div>
+            <div class="col-md-3 col-12 mb-2 mb-md-0">
+                <button type="submit" class="btn btn-primary w-100 w-md-auto">Cari</button>
+            </div>
         </form>
+        <div class="col-auto">
+            <a href="{{ route('employee.guestbook.create') }}" class="btn btn-primary">Tambah</a>
+        </div>
     </div>
     <div class="row">
-
         <div class="table-responsive my-4">
             <table class="table border text-nowrap customize-table mb-0 align-middle">
                 <thead class="text-dark fs-4">
                     <tr>
                         <th class="text-center">No</th>
+                        <th>Tanggal</th>
                         <th>Nama</th>
                         <th>Status</th>
-                        <th>Tanggal</th>
+                        <th>Jabatan</th>
                         <th>Keperluan</th>
                         <th>Aksi</th>
                     </tr>
@@ -45,14 +52,12 @@
                     @forelse ($guestBooks as $guestBook)
                         <tr>
                             <td class="text-center">{{ $loop->iteration }}</td>
-                            <td class="align-items-center">
-                                <h5 class="m-0">{{ $guestBook->name }}</h5>
-                                <p class="m-0">{{ $guestBook->email }}</p>
-                            </td>
+                            <td class="">{{ Carbon\Carbon::parse($guestBook->date)->format('d F Y') }}</td>
+                            <td>{{ $guestBook->name }}</td>
                             <td class="">
                                 <span class="badge bg-light-{{ $guestBook->status->color() }} text-{{ $guestBook->status->color() }} text-capitalize">{{ $guestBook->status }}</span>
                             </td>
-                            <td class="">{{ Carbon\Carbon::parse($guestBook->date)->format('d F Y') }}</td>
+                            <td class="">{{ $guestBook->position }}</td>
                             <td class="">{{ Str::limit($guestBook->needs, 50) }}</td>
                             <td class="">
                                 <div class="d-flex justify-content-center align-items-center gap-2">
@@ -61,6 +66,7 @@
                                     data-email="{{ $guestBook->email }}"
                                     data-status="{{ $guestBook->status }}"
                                     data-date="{{ $guestBook->date }}"
+                                    data-phone_number="{{ $guestBook->phone_number }}"
                                     data-position="{{ $guestBook->position }}"
                                     data-address="{{ $guestBook->address }}"
                                     data-needs="{{ $guestBook->needs }}"

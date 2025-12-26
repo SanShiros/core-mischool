@@ -18,15 +18,21 @@
             </div>
         </div>
     </div>
-    <div class="d-flex flex-column flex-md-row justify-content-between mb-4">
-        <form class="d-flex flex-column flex-md-row" method="GET">
-            <div class="mb-3 mb-md-0 me-md-3">
-                <input type="text" name="search" class="form-control" placeholder="Cari..."
-                    value="{{ old('search', request()->input('search')) }}">
+    <div class="row justify-content-between mb-4">
+        <form class="row col-auto" method="GET">
+            <div class="col-md-5 col-12 mb-2 mb-md-0">
+                <input type="text" name="search" class="form-control" placeholder="Cari..." value="{{ old('search', request()->input('search')) }}">
             </div>
-            <button type="submit" class="btn btn-primary">Cari</button>
+            <div class="col-md-4 col-12 p-md-0 mb-2 mb-md-0">
+                <input type="date" name="date" class="form-control" value="{{ old('date', request()->input('date')) }}">
+            </div>
+            <div class="col-md-3 col-12 mb-2 mb-md-0">
+                <button type="submit" class="btn btn-primary w-100 w-md-auto">Cari</button>
+            </div>
         </form>
-        <a href="{{ route('employee.guestbook.create') }}" class="btn btn-primary">Tambah</a>
+        <div class="col-auto">
+            <a href="{{ route('employee.guestbook.create') }}" class="btn btn-primary">Tambah</a>
+        </div>
     </div>
     <div class="row">
         <div class="table-responsive my-4">
