@@ -94,7 +94,12 @@
                         </div>
                     </li> --}}
                     <li class="nav-item">
-                        <a class="nav-link dark_btn" href="/login">Masuk<i class="icofont-arrow-right"></i></a>
+                        @auth
+                            <a class="nav-link dark_btn" href="{{ auth()->user()->hasRole('school') ? route('school.index') : (auth()->user()->hasRole('staff') ? route('employee.dashboard') : (auth()->user()->hasRole('teacher') ? route('teacher.dashboard') : (auth()->user()->hasRole('student') ? route('student.dashboard') : route('beranda')))) }}">Dashboard<i class="icofont-arrow-right"></i></a>
+                        @endauth
+                        @guest
+                            <a class="nav-link dark_btn" href="/login">Masuk<i class="icofont-arrow-right"></i></a>
+                        @endguest
                     </li>
                 </ul>
             </div>
