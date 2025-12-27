@@ -97,7 +97,7 @@ class AttendanceService
                             'model_type' => "App\Models\ClassroomStudent",
                             'status' => AttendanceEnum::LATE->value,
                             'checkin' => $time->toDateTimeString(),
-                            'created_at' => $date
+                            'date' => $date
                         ];
                     } elseif ($time->greaterThan($checkinEnd) && $time->lessThanOrEqualTo($checkoutStart)) {
                         return [
@@ -105,14 +105,14 @@ class AttendanceService
                             'model_type' => "App\Models\ClassroomStudent",
                             'status' => AttendanceEnum::ALPHA->value,
                             'checkin' => $time->toDateTimeString(),
-                            'created_at' => $date
+                            'date' => $date
                         ];
                     } elseif ($time->greaterThan($checkoutStart)) {
                         return [
                             'model_id' => $rfid->model->classroomStudents->first()->id,
                             'model_type' => "App\Models\ClassroomStudent",
                             'checkout' => $time->toDateTimeString(),
-                            'created_at' => $date
+                            'date' => $date
                         ];
                     } else {
                         return [
@@ -120,7 +120,7 @@ class AttendanceService
                             'model_type' => "App\Models\ClassroomStudent",
                             'status' => AttendanceEnum::PRESENT->value,
                             'checkin' => $time->toDateTimeString(),
-                            'created_at' => $date
+                            'date' => $date
                         ];
                     }
                 } else {
@@ -136,7 +136,7 @@ class AttendanceService
                             'model_type' => "App\Models\Employee",
                             'status' => AttendanceEnum::LATE->value,
                             'checkin' => $time->toDateTimeString(),
-                            'created_at' => $date
+                            'date' => $date
                         ];
                     } elseif ($time->greaterThan($checkinEnd) && $time->lessThan($checkoutStart)) {
                         return [
@@ -144,14 +144,14 @@ class AttendanceService
                             'model_type' => "App\Models\Employee",
                             'status' => AttendanceEnum::ALPHA->value,
                             'checkin' => $time->toDateTimeString(),
-                            'created_at' => $date
+                            'date' => $date
                         ];
                     } elseif ($time->greaterThan($checkoutStart)) {
                         return [
                             'model_id' => $rfid->model_id,
                             'model_type' => "App\Models\Employee",
                             'checkout' => $time->toDateTimeString(),
-                            'created_at' => $date
+                            'date' => $date
                         ];
                     } else {
                         return [
@@ -159,7 +159,7 @@ class AttendanceService
                             'model_type' => "App\Models\Employee",
                             'status' => AttendanceEnum::PRESENT->value,
                             'checkin' => $time->toDateTimeString(),
-                            'created_at' => $date
+                            'date' => $date
                         ];
                     }
                 }
@@ -351,13 +351,18 @@ class AttendanceService
         $endDate = Carbon::parse($data['end_date']);
 
         for ($date = $startDate; $date->lte($endDate); $date->addDay()) {
-            DB::table('attendances')->insert([
-                'model_type' => 'App\Models\ClassroomStudent',
+            $this->attendance->whereFirst([
+                'model_type' => ClassroomStudent::class,
+                'model_id' => $data['classroomStudent'],
+            ], $date)?->delete();
+
+            $this->attendance->store([
+                'model_type' => ClassroomStudent::class,
                 'model_id' => $data['classroomStudent'],
                 'point' => $data['status'] == '1' ? '12' : '11',
                 'status' => $data['status'] == '1' ? AttendanceEnum::PERMIT : AttendanceEnum::SICK,
                 'proof' => $data['proof'],
-                'created_at' => $date->toDateString(),
+                'date' => $date,
             ]);
         }
     }

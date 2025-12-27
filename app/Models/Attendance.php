@@ -23,6 +23,7 @@ class Attendance extends Model
         'status',
         'proof',
         'checkin',
-        'checkout'
+        'checkout',
+        'date',
     ];
 }

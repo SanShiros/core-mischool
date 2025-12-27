@@ -38,7 +38,7 @@ class AttendanceRepository extends BaseRepository implements AttendanceInterface
 
     public function nowAttendance(): mixed
     {
-        return $this->model->whereDate('created_at', now())->get();
+        return $this->model->whereDate('date', now())->get();
     }
 
     public function store(array $data): mixed
@@ -66,7 +66,7 @@ class AttendanceRepository extends BaseRepository implements AttendanceInterface
         // dd($attribute);
         // dd($this->model->query()->where('model_id', $attribute['model_id'])->get());
         // dd($attribute);
-        return $this->model->query()->where('model_type', $attribute['model_type'])->where('model_id', $attribute['model_id'])->whereDate('created_at', $attribute['created_at'])->firstOrFail()->update($data);
+        return $this->model->query()->where('model_type', $attribute['model_type'])->where('model_id', $attribute['model_id'])->whereDate('date', $attribute['created_at'])->firstOrFail()->update($data);
     }
 
     public function delete(mixed $id): mixed
@@ -86,7 +86,7 @@ class AttendanceRepository extends BaseRepository implements AttendanceInterface
                 $query->whereRelation('classroomStudent.student.user', 'name', 'LIKE', '%' . $request->name . '%');
             })
             ->when($request->created_at, function ($query) use ($request) {
-                $query->whereDate('created_at', $request->created_at);
+                $query->whereDate('date', $request->created_at);
             })
             ->when($request->year, function ($query) use ($request) {
                 $query->whereRelation('classroomStudent.classroom.schoolYear', 'school_year', $request->year);
@@ -105,7 +105,7 @@ class AttendanceRepository extends BaseRepository implements AttendanceInterface
             ->with('model')
             ->where('model_type', 'App\Models\ClassroomStudent')
             ->where('status', $status)
-            ->whereDate('created_at', $day)
+            ->whereDate('date', $day)
             ->whereHas('model', function ($query) use ($id) {
                 $query->where('classroom_id', $id);
             })
@@ -120,13 +120,13 @@ class AttendanceRepository extends BaseRepository implements AttendanceInterface
 
         return $this->student->query()
             ->whereHas('attendances', function ($query) use ($date, $request, $startDate, $endDate) {
-                $query->whereDate('created_at', $date)
+                $query->whereDate('date', $date)
                 ->when($request->start, function ($q) use ($startDate, $endDate) {
                     $q->whereBetween('created_at', [$startDate, $endDate]);
                 });
             })
             ->with(['student.user', 'attendances' => function ($query) use ($date) {
-                $query->whereDate('created_at', $date);
+                $query->whereDate('date', $date);
             }])
             ->where('classroom_id', $classroom_id)
             ->when($request->name, function ($query) use ($request) {
@@ -157,7 +157,7 @@ class AttendanceRepository extends BaseRepository implements AttendanceInterface
             })
             ->when($request->date, function ($query) use ($request) {
                 $query->whereHas('attendances', function ($query) use ($request) {
-                    $query->whereDate('created_at', $request->date);
+                    $query->whereDate('date', $request->date);
                 });
             })
             ->get();
@@ -182,14 +182,14 @@ class AttendanceRepository extends BaseRepository implements AttendanceInterface
         $result = $this->model->query();
         $result->where('model_type', $model);
         $result->where('status', $query);
-        $request->date ? $result->whereDate('created_at', $request->date) : $result->whereDate('created_at', now());
+        $request->date ? $result->whereDate('date', $request->date) : $result->whereDate('date', now());
         return $result->get();
     }
 
     public function classroomAttendanceChart($date)
     {
         return $this->model->query()
-            ->whereDate('created_at', $date)
+            ->whereDate('date', $date)
             ->where('model_type', 'App\Models\ClassroomStudent')
             ->with(['model' => function ($query) {
                 $query->with('classroom'); // Memuat relasi classroom dari model
@@ -236,7 +236,7 @@ class AttendanceRepository extends BaseRepository implements AttendanceInterface
     {
         return $this->model->query()
             ->when($date, function ($query) use ($date) {
-                $query->whereDate('created_at', $date);
+                $query->whereDate('date', $date);
             })
             ->get();
     }
@@ -245,7 +245,7 @@ class AttendanceRepository extends BaseRepository implements AttendanceInterface
     {
         return $this->model->query()
             ->when($date, function ($query) use ($date) {
-                $query->whereDate('created_at', $date);
+                $query->whereDate('date', $date);
             })
             ->delete();
     }
@@ -299,7 +299,7 @@ class AttendanceRepository extends BaseRepository implements AttendanceInterface
         return $condition == 'get' ? $result->get() : $result->count();
     }
 
-    public function getSickAndPermit(Request $request, array $status) : mixed
+    public function getSickAndPermit(Request $request, array $status, int $paginate = 10) : mixed
     {
         return $this->model->query()
             ->where('model_type', 'App\Models\ClassroomStudent')
@@ -310,7 +310,7 @@ class AttendanceRepository extends BaseRepository implements AttendanceInterface
             ->when($request->classroom, function($query) use ($request) {
                 $query->where('model_id', $request->classroom);
             })
-            ->latest()->get();
+            ->latest()->paginate($paginate);
     }
 
     public function whereModelAndNow(mixed $model, Request $request): mixed
@@ -324,7 +324,7 @@ class AttendanceRepository extends BaseRepository implements AttendanceInterface
 
             $query->whereBetween('created_at', [$startDate, $endDate]);
         } else {
-            $query->whereDate('created_at', now()->toDateString());
+            $query->whereDate('date', now()->toDateString());
         }
 
         return $query->get();
@@ -335,8 +335,13 @@ class AttendanceRepository extends BaseRepository implements AttendanceInterface
         return $this->model->query()
             ->where('model_type', 'App\Models\ClassroomStudent')
             ->when($request->date, function ($query) use ($request) {
-                $query->whereDate('created_at', $request->date);
+                $query->whereDate('date', $request->date);
             })
             ->latest()->paginate(10);
+    }
+
+    public function whereFirst(array $attribute, mixed $date = null): mixed
+    {
+        return $this->model->query()->where($attribute)->when($date)->whereDate('date', $date)->first();
     }
 }

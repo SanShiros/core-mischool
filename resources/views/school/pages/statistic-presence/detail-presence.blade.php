@@ -78,12 +78,19 @@
                                 </span>
                             </td>
                             <td>
-                                <button type="button" data-id="{{ $attendance->attendances->first()->id }}"
-                                    class="btn mb-1 btn-upload
-                            {{ $attendance->attendances->first()->proof == null ? 'btn-light-primary text-primary' : 'btn-light-warning text-warning' }}
-                            btn-sm px-4 fs-2 font-medium">
-                                    {{ $attendance->attendances->first()->proof == null ? 'Upload' : 'Edit' }} Bukti
-                                </button>
+                                @if ($attendance->attendances->first()->proof)
+                                    <button class="btn-detail btn btn-info  mb-1 btn-sm px-4 fs-2 font-medium"
+                                        data-name="{{ $attendance->student->user->name }}"
+                                        data-classroom="{{ $attendance->attendances->first()->model->classroom->name }}"
+                                        data-date="{{ \Carbon\Carbon::parse($attendance->attendances->first()->date)->translatedFormat('d F Y') }}"
+                                        data-status="{{ $attendance->attendances->first()->status->label() }}"
+                                        data-status-color="{{ $attendance->attendances->first()->status->color() }}"
+                                        data-proof="{{ asset('storage/'. $attendance->attendances->first()->proof) }}">
+                                        Lihat Bukti
+                                    </button>
+                                @else
+                                    <span>-</span>
+                                @endif
                             </td>
                         </tr>
                     @empty
@@ -105,8 +112,10 @@
     </div>
 
     @include('school.pages.statistic-presence.widgets.modal-upload')
+    @include('staff.pages.permission.widgets.detail')
 @endsection
 
 @section('script')
+    @include('staff.pages.permission.scripts.detail')
     @include('school.pages.statistic-presence.script.btn-upload')
 @endsection

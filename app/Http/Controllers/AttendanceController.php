@@ -77,7 +77,7 @@ class AttendanceController extends Controller
                             $failedStore[] = $attendance['model_id'];
                         }
                     } else {
-                        $updated = $this->attendance->updateWithAttribute(['model_id' => $attendance['model_id'], 'model_type' => $attendance['model_type'], 'created_at' => $request->date], $attendance);     
+                        $updated = $this->attendance->updateWithAttribute(['model_id' => $attendance['model_id'], 'model_type' => $attendance['model_type'], 'created_at' => $request->date], $attendance);
                         // dd($updated);
                         if (!$updated) {
                             $failedStore[] = $attendance['model_id'];
@@ -165,7 +165,6 @@ class AttendanceController extends Controller
     public function proof(AttendanceLicensesRequest $request)
     {
         try {
-            
             $this->service->proof($request);
             return redirect()->back()->with('success', 'Berhasil menambahkan perizinan siswa');
         } catch (\Throwable $th) {
