@@ -33,6 +33,16 @@ class LoginApiController extends Controller
         if ($user) {
             if (Hash::check($request->password, $user->password)) {
                 $token = $user->createToken($request->email)->plainTextToken;
+                $image = null;
+                if ($user->hasRole('student') && $user->student->image) {
+                    $image = asset($fullDomain.'/storage/'.$user->student->image);
+                } elseif ($user->hasRole('employee') && $user->employee->image) {
+                    $image = asset($fullDomain.'/storage/'.$user->employee->image);
+                } elseif ($user->hasRole('school') && $user->school->image) {
+                    $image = asset($fullDomain.'/storage/'.$user->school->image);
+                } else {
+                    $image = asset($fullDomain.'/public/admin_assets/dist/images/profile/user-1.jpg');
+                }
                 return response()->json([
                     'message' => 'Berhasil login',
                     'token' => $token,
@@ -42,7 +52,7 @@ class LoginApiController extends Controller
                         'email' => $user->email,
                         'role' => $user->roles->first()->name,
                         'password' => $user->password,
-                        'image' => $user->roles->first()->name == 'student' ? ($user->student->image ? asset($fullDomain.'/storage/'.$user->student->image) : asset($fullDomain.'/public/admin_assets/dist/images/profile/user-1.jpg')) : ($user->employee->image ? asset($fullDomain.'storage/'.$user->employee->image) : asset($fullDomain.'/public/admin_assets/dist/images/profile/user-1.jpg')),
+                        'image' => $image,
                     ],
                 ]);
             } else {
