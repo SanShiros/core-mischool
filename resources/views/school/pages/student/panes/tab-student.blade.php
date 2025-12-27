@@ -42,11 +42,11 @@
     @if (session('error_rows'))
         <div class="alert alert-danger">
             <strong>Terjadi kesalahan pada baris berikut:</strong>
-            <ul>
+            <ol>
                 @foreach (session('error_rows') as $error)
                     <li>{{ $error }}</li>
                 @endforeach
-            </ul>
+            </ol>
         </div>
     @endif
 
