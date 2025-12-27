@@ -6,6 +6,7 @@ use App\Contracts\Interfaces\ClassroomStudentInterface;
 use App\Contracts\Interfaces\ReligionInterface;
 use App\Contracts\Interfaces\StudentInterface;
 use App\Helpers\ResponseHelper;
+use App\Http\Requests\ImportStudentRequest;
 use App\Models\ClassroomStudent;
 use App\Http\Requests\StoreClassroomStudentRequest;
 use App\Http\Requests\UpdateClassroomStudentRequest;
@@ -13,6 +14,7 @@ use App\Http\Resources\ClassroomStudentResource;
 use App\Imports\ClassStudentImport;
 use App\Models\Classroom;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
@@ -142,19 +144,26 @@ class ClassroomStudentController extends Controller
         }
     }
 
-    public function import(Request $request)
+    public function import(ImportStudentRequest $request)
     {
         $file = $request->file('file');
 
-        // try {
-            Excel::import(new ClassStudentImport, $file);
+        DB::beginTransaction();
+        try {
+            $import = new ClassStudentImport;
+            Excel::import($import, $file);
+            if (!empty($import->errors)) {
+                return back()->with('error_rows', $import->errors);
+            }
+            DB::commit();
             return to_route('school.students.index')->with('success', "Berhasil Mengimport Data!");
-        // } catch (\Throwable $th) {
-        //     if ($file->getClientOriginalExtension() != 'xlsx') {
-        //         return redirect()->back()->with('error', 'Format file salah');
-        //     } else {
-        //         return redirect()->back()->with('error', 'Terjadi kesalahan'.$th->getMessage());
-        //     }
-        // }
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            if ($file->getClientOriginalExtension() != 'xlsx') {
+                return redirect()->back()->with('error', 'Format file salah');
+            } else {
+                return redirect()->back()->with('error', 'Terjadi kesalahan: '.$th->getMessage());
+            }
+        }
     }
 }

@@ -25,10 +25,10 @@ use Illuminate\Support\Facades\Hash;
 class ClassStudentImport implements ToModel, WithHeadingRow, WithEvents
 {
     protected $sheetName;
+    public $errors = [];
 
     public function model(array $row)
     {
-        // dd($row);
         if ($row['nama'] == 'Contoh Format(Jangan Dihapus)' || $row['nama'] == null) {
             return null;
         }
@@ -40,8 +40,32 @@ class ClassStudentImport implements ToModel, WithHeadingRow, WithEvents
             $user = User::where('email', $row['email'])->first();
 
             if ($user) {
-                return null;
+                if ($user->student) {
+                    return null;
+                }
             } else {
+                $requiredFields = [
+                    'email' => 'Email',
+                    'nisn' => 'NISN',
+                    'tanggal_lahir' => 'Tanggal lahir',
+                    'tempat_lahir' => 'Tempat lahir',
+                    'jenis_kelamin' => 'Jenis kelamin',
+                    'nik' => 'NIK',
+                    'no_kk' => 'No KK',
+                    'no_akta' => 'No Akta',
+                    'alamat' => 'Alamat',
+                    'anak_ke' => 'Anak ke',
+                    'jumlah_saudara' => 'Jumlah saudara',
+                    'agama' => 'Agama',
+                ];
+
+                foreach ($requiredFields as $field => $label) {
+                    if (empty($row[$field])) {
+                        $this->errors[] = "{$label} kosong untuk {$row['nama']}, silahkan isi terlebih dahulu";
+                        return null;
+                    }
+                }
+
                 $user = User::create([
                     'name' => $row['nama'] ?? null,
                     'email' => $row['email'],
@@ -52,7 +76,14 @@ class ClassStudentImport implements ToModel, WithHeadingRow, WithEvents
 
             $studentId = "";
             $user->assignRole(RoleEnum::STUDENT->value);
-            $birthDate = $row['tanggal_lahir'] ? Carbon::createFromFormat('Y-m-d', $row['tanggal_lahir'])->format('Y-m-d') : null;
+
+            if (!is_numeric($row['tanggal_lahir'])) {
+                $this->errors[] = "Tanggal lahir tidak valid untuk {$row['nama']}";
+                $user?->delete(); 
+                return null;
+            }
+
+            $birthDate = Carbon::instance(Date::excelToDateTimeObject($row['tanggal_lahir']))->format('Y-m-d');
 
             $data = [
                 'user_id' => $user->id,
