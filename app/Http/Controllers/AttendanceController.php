@@ -30,6 +30,7 @@ use App\Enums\AttendanceEnum;
 use App\Http\Requests\AttendanceLicensesRequest;
 use App\Models\AttendanceTeacher;
 use App\Models\Employee;
+use Illuminate\Support\Facades\Log;
 
 class AttendanceController extends Controller
 {
@@ -77,7 +78,7 @@ class AttendanceController extends Controller
                             $failedStore[] = $attendance['model_id'];
                         }
                     } else {
-                        $updated = $this->attendance->updateWithAttribute(['model_id' => $attendance['model_id'], 'model_type' => $attendance['model_type'], 'created_at' => $request->date], $attendance);     
+                        $updated = $this->attendance->updateWithAttribute(['model_id' => $attendance['model_id'], 'model_type' => $attendance['model_type'], 'created_at' => $request->date], $attendance);
                         // dd($updated);
                         if (!$updated) {
                             $failedStore[] = $attendance['model_id'];
@@ -165,10 +166,10 @@ class AttendanceController extends Controller
     public function proof(AttendanceLicensesRequest $request)
     {
         try {
-            
             $this->service->proof($request);
             return redirect()->back()->with('success', 'Berhasil menambahkan perizinan siswa');
         } catch (\Throwable $th) {
+            Log::error('Error adding student permission: ' . $th->getMessage());
             return redirect()->back()->with('error', 'Gagal menambahkan perizinan siswa');
         }
     }

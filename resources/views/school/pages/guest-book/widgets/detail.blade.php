@@ -15,9 +15,23 @@
                         <hr>
                     </div>
                     <div class="col-12 col-md-6">
+                        <div class="d-flex text-start">
+                            <h6 style="margin-bottom: 0;">Tanggal Berkunjung:</h6>
+                            <p class="ms-2 text-muted text-break" style="margin-bottom: 0;" id="detail-date"></p>
+                        </div>
+                        <hr>
+                    </div>
+                    <div class="col-12 col-md-6">
                         <div class="d-flex" style="margin-bottom: 0.5rem;">
                             <h6 style="margin-bottom: 0;">Email:</h6>
                             <p class="ms-2" style="margin-bottom: 0;" id="detail-email"></p>
+                        </div>
+                        <hr>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="d-flex" style="margin-bottom: 0.5rem;">
+                            <h6 style="margin-bottom: 0;">Nomor Telepon:</h6>
+                            <p class="ms-2" style="margin-bottom: 0;" id="detail-phone_number"></p>
                         </div>
                         <hr>
                     </div>
@@ -45,13 +59,6 @@
                         <hr>
                     </div>
 
-                    <div class="col-12 col-md-6">
-                        <div class="d-flex text-start">
-                            <h6 style="margin-bottom: 0;">Tanggal Berkunjung:</h6>
-                            <p class="ms-2 text-muted text-break" style="margin-bottom: 0;" id="detail-date"></p>
-                        </div>
-                        <hr>
-                    </div>
                     <div class="col-12 col-md-12">
                         <div class="d-flex text-start">
                             <h6 style="margin-bottom: 0;">Keperluan:</h6>

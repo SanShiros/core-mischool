@@ -19,6 +19,9 @@ use Illuminate\Http\Request;
             ->when($request->search, function ($query) use ($request) {
                 $query->where('name', 'LIKE', '%' . $request->search . '%');
             })
+            ->when($request->date, function ($query) use ($request) {
+                $query->whereDate('date', $request->date);
+            })
             ->get();
         }
 

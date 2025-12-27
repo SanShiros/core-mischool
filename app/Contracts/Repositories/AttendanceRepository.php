@@ -299,7 +299,7 @@ class AttendanceRepository extends BaseRepository implements AttendanceInterface
         return $condition == 'get' ? $result->get() : $result->count();
     }
 
-    public function getSickAndPermit(Request $request, array $status) : mixed
+    public function getSickAndPermit(Request $request, array $status, int $paginate = 10) : mixed
     {
         return $this->model->query()
             ->where('model_type', 'App\Models\ClassroomStudent')
@@ -310,7 +310,7 @@ class AttendanceRepository extends BaseRepository implements AttendanceInterface
             ->when($request->classroom, function($query) use ($request) {
                 $query->where('model_id', $request->classroom);
             })
-            ->latest()->get();
+            ->latest()->paginate($paginate);
     }
 
     public function whereModelAndNow(mixed $model, Request $request): mixed
@@ -338,5 +338,10 @@ class AttendanceRepository extends BaseRepository implements AttendanceInterface
                 $query->whereDate('created_at', $request->date);
             })
             ->latest()->paginate(10);
+    }
+
+    public function whereFirst(array $attribute, mixed $date = null): mixed
+    {
+        return $this->model->query()->where($attribute)->when($date)->whereDate('created_at', $date)->first();
     }
 }

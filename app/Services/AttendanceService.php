@@ -351,13 +351,18 @@ class AttendanceService
         $endDate = Carbon::parse($data['end_date']);
 
         for ($date = $startDate; $date->lte($endDate); $date->addDay()) {
-            DB::table('attendances')->insert([
-                'model_type' => 'App\Models\ClassroomStudent',
+            $this->attendance->whereFirst([
+                'model_type' => ClassroomStudent::class,
+                'model_id' => $data['classroomStudent'],
+            ], $date)?->delete();
+
+            $this->attendance->store([
+                'model_type' => ClassroomStudent::class,
                 'model_id' => $data['classroomStudent'],
                 'point' => $data['status'] == '1' ? '12' : '11',
                 'status' => $data['status'] == '1' ? AttendanceEnum::PERMIT : AttendanceEnum::SICK,
                 'proof' => $data['proof'],
-                'created_at' => $date->toDateString(),
+                'created_at' => $date,
             ]);
         }
     }
